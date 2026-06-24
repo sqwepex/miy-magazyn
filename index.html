@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мій магазин</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent: #6C4EE0;
+    --accent-light: #EDE9FF;
+    --bg: #F7F6FB;
+    --card: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B6B80;
+    --border: #E2E0EE;
+    --radius: 14px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-left: 20px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 72px 24px 56px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    letter-spacing: 0.3px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* ── PRODUCTS ── */
+  section { padding: 56px 24px; max-width: 1040px; margin: 0 auto; }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 32px rgba(108,78,224,0.1);
+    transform: translateY(-2px);
+  }
+
+  .product-emoji {
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .product-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .product-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .product-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .btn-buy {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-buy:hover { opacity: 0.88; transform: scale(0.99); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  /* ── CONTACTS ── */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .contact-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .tg  { background: #E6F4FD; }
+  .ig  { background: #FDE8F5; }
+  .ph  { background: #E9FDE8; }
+  .em  { background: #FDF3E8; }
+  .vb  { background: #EDE8FD; }
+  .fb  { background: #E8EEFF; }
+
+  .contact-info { display: flex; flex-direction: column; min-width: 0; }
+  .contact-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .contact-handle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER — змінюй назву магазину ════ -->
+<header>
+  <div class="logo">✦ Моя Крамниця</div>
+  <nav>
+    <a href="#products">Товари</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+</header>
+
+<!-- ════ HERO — головний заголовок ════ -->
+<div class="hero">
+  <div class="hero-badge">🎉 Нова колекція вже тут</div>
+  <h1>Знайди щось <span>особливе</span> для себе</h1>
+  <p>Якісні товари з швидкою доставкою. Пиши напряму — відповімо протягом години.</p>
+</div>
+
+<!-- ════ PRODUCTS ════ -->
+<section id="products">
+  <div class="section-title">Наші товари</div>
+  <div class="section-sub">Натисни «Купити» — перейдеш прямо на сторінку замовлення</div>
+
+  <div class="products-grid">
+
+    <!-- ТОВАР 1 — скопіюй блок щоб додати ще -->
+    <div class="product-card">
+      <div class="product-emoji">🎀</div>
+      <div class="product-name">Назва товару 1</div>
+      <div class="product-desc">
+        Короткий опис товару: що це, з чого зроблено, кому підійде. 2–3 речення — цього достатньо.
+      </div>
+      <div class="product-price">450 грн</div>
+      <a class="btn-buy" href="https://посилання-на-покупку.com" target="_blank">Купити →</a>
+    </div>
+
+    <!-- ТОВАР 2 -->
+    <div class="product-card">
+      <div class="product-emoji">🕯️</div>
+      <div class="product-name">Назва товару 2</div>
+      <div class="product-desc">
+        Короткий опис товару: що це, з чого зроблено, кому підійде. 2–3 речення — цього достатньо.
+      </div>
+      <div class="product-price">280 грн</div>
+      <a class="btn-buy" href="https://посилання-на-покупку.com" target="_blank">Купити →</a>
+    </div>
+
+    <!-- ТОВАР 3 -->
+    <div class="product-card">
+      <div class="product-emoji">🌿</div>
+      <div class="product-name">Назва товару 3</div>
+      <div class="product-desc">
+        Короткий опис товару: що це, з чого зроблено, кому підійде. 2–3 речення — цього достатньо.
+      </div>
+      <div class="product-price">620 грн</div>
+      <a class="btn-buy" href="https://посилання-на-покупку.com" target="_blank">Купити →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════ CONTACTS ════ -->
+<section id="contacts">
+  <div class="section-title">Контакти</div>
+  <div class="section-sub">Натисни на будь-який блок — відкриється одразу</div>
+
+  <div class="contacts-grid">
+
+    <!-- TELEGRAM -->
+    <a class="contact-card" href="https://t.me/твій_нік" target="_blank">
+      <div class="contact-icon tg">💬</div>
+      <div class="contact-info">
+        <span class="contact-name">Telegram</span>
+        <span class="contact-handle">@твій_нік</span>
+      </div>
+    </a>
+
+    <!-- INSTAGRAM -->
+    <a class="contact-card" href="https://instagram.com/твій_нік" target="_blank">
+      <div class="contact-icon ig">📸</div>
+      <div class="contact-info">
+        <span class="contact-name">Instagram</span>
+        <span class="contact-handle">@твій_нік</span>
+      </div>
+    </a>
+
+    <!-- PHONE / VIBER / WHATSAPP -->
+    <a class="contact-card" href="tel:+380991234567">
+      <div class="contact-icon ph">📞</div>
+      <div class="contact-info">
+        <span class="contact-name">Телефон</span>
+        <span class="contact-handle">+38 099 123 45 67</span>
+      </div>
+    </a>
+
+    <!-- EMAIL -->
+    <a class="contact-card" href="mailto:твоя@пошта.ua">
+      <div class="contact-icon em">✉️</div>
+      <div class="contact-info">
+        <span class="contact-name">Email</span>
+        <span class="contact-handle">твоя@пошта.ua</span>
+      </div>
+    </a>
+
+    <!-- VIBER -->
+    <a class="contact-card" href="viber://chat?number=+380991234567">
+      <div class="contact-icon vb">💜</div>
+      <div class="contact-info">
+        <span class="contact-name">Viber</span>
+        <span class="contact-handle">+38 099 123 45 67</span>
+      </div>
+    </a>
+
+    <!-- FACEBOOK -->
+    <a class="contact-card" href="https://facebook.com/твоя-сторінка" target="_blank">
+      <div class="contact-icon fb">👤</div>
+      <div class="contact-info">
+        <span class="contact-name">Facebook</span>
+        <span class="contact-handle">твоя-сторінка</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  © 2025 Моя Крамниця &nbsp;·&nbsp; Всі права захищено
+</footer>
+
+</body>
+</html>
